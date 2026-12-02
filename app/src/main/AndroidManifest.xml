@@ -22,13 +22,13 @@
         android:maxSdkVersion="29" />
 
     <application
-        android:name=".XingChenApp"
+        android:name="com.xingchen.assistant.XingChenApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:icon="@drawable/icon"
+        android:icon="@drawable/download_assistant_icon"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:roundIcon="@drawable/icon"
+        android:roundIcon="@drawable/download_assistant_icon"
         android:supportsRtl="true"
         android:requestLegacyExternalStorage="true"
         android:theme="@style/Theme.ComposeEmptyActivity">
@@ -37,7 +37,7 @@
              否则从浏览器点链接会再起一个 MainActivity（两个任务两套状态）。
              深链接 intent 由 onNewIntent 送达（见 MainActivity.handleDeepLink）。 -->
         <activity
-            android:name=".MainActivity"
+            android:name="com.xingchen.assistant.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/Theme.ComposeEmptyActivity">
@@ -62,7 +62,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -77,7 +77,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -92,7 +92,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -107,7 +107,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -122,7 +122,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -139,7 +139,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -173,7 +173,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -200,7 +200,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -217,7 +217,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -293,7 +293,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -309,7 +309,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -324,7 +324,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -341,7 +341,7 @@
             android:exported="true"
             android:label="@string/process_text_action"
             android:theme="@style/Theme.ComposeEmptyActivity"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -353,12 +353,12 @@
              图标走 @drawable/ic_launcher_new：API 26+ 为自适应图标（drawable-v26），API 24-25 为位图回退。
              roundIcon 必须一并声明：部分启动器优先取 roundIcon，缺省会回落到 application 的经典图标。 -->
         <activity-alias
-            android:name=".MainActivityIcon2"
+            android:name="${applicationId}.MainActivityIcon2"
             android:enabled="false"
             android:exported="true"
-            android:icon="@drawable/icon2"
+            android:icon="@drawable/download_assistant_alt"
             android:label="@string/app_name"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.xingchen.assistant.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -21,3 +21,8 @@ https://github.com/CYQawa/YunX
 Gopeed 桥接类来自上游集成，原生内核构建来源：
 https://github.com/CYQawa/yunx_gopeed_build
 https://github.com/GopeedLab/gopeed
+
+下载助手（DownloadAssistant）衍生版本
+维护仓库：https://github.com/ggshaown-creator/DownloadAssistant
+直接上游：https://github.com/STARSHINE56/StarAssistant
+变更：Android 应用名称、独立 applicationId、原创下载图标、更新与公告来源、游客解析提示。原有版权声明与 AGPL-3.0 许可保留。

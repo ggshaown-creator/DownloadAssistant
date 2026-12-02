@@ -31,9 +31,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * 官方 COS version.json 优先，禁用/异常/不符合通道时回退 GitHub Release。
- * 正式版通道（默认）：GET https://api.github.com/repos/STARSHINE56/StarAssistant/releases/latest
- * 预发布通道（设置页开启「接受预发布版更新」后）：GET https://api.github.com/repos/STARSHINE56/StarAssistant/releases
+ * 下载助手仅通过自己的 GitHub Release 检查应用更新。
+ * 正式版通道（默认）：GET https://api.github.com/repos/ggshaown-creator/DownloadAssistant/releases/latest
+ * 预发布通道（设置页开启「接受预发布版更新」后）：GET https://api.github.com/repos/ggshaown-creator/DownloadAssistant/releases
  *
  * ★ 仓库路径参数化了（[repo]）：内核包下载走的是另一个仓库（`CYQawa/yunx_gopeed_build`，
  *   见 `KernelProvisioner.KERNEL_REPO`）。Release 的抓取/解析**只此一份实现**，
@@ -42,8 +42,8 @@ import org.json.JSONObject
 object UpdateChecker {
 
     /** 本应用自己的仓库（更新检测默认走它） */
-    const val APP_REPO = "STARSHINE56/StarAssistant"
-    const val COS_VERSION_URL = "https://starassistant-1308286552.cos.ap-beijing.myqcloud.com/version.json"
+    const val APP_REPO = "ggshaown-creator/DownloadAssistant"
+    const val COS_VERSION_URL = "https://raw.githubusercontent.com/ggshaown-creator/DownloadAssistant/main/version.json"
 
     private fun latestUrl(repo: String) = "https://api.github.com/repos/$repo/releases/latest"
 
@@ -261,7 +261,7 @@ object UpdateChecker {
         }.getOrNull() ?: "1.0"
 
     /**
-     * 请求官方 COS 更新或 GitHub 最新 Release。
+     * 请求下载助手仓库的 GitHub 最新 Release。
      * [includePrerelease] = true 时改走预发布通道（Release 列表接口，按发布时间倒序取第一条非 Draft 版本），
      * 这样标了 Pre-release 的版本也会被当成可更新版本；false 时走 `/releases/latest`（GitHub 只给正式版）。
      * 任何失败（网络异常 / HTTP 非 2xx / 响应缺字段）都在这里打 E 级日志，并把原因带回调用方，
@@ -271,24 +271,11 @@ object UpdateChecker {
         includePrerelease: Boolean = false,
         repo: String = APP_REPO
     ): CheckResult = withContext(Dispatchers.IO) {
-        var cosFailure = ""
-        if (repo == APP_REPO) {
-            try {
-                when (val body = fetchBody(COS_VERSION_URL)) {
-                    is BodyResult.Error -> cosFailure = body.reason
-                    is BodyResult.Ok -> parseCosVersion(body.text, includePrerelease)?.let {
-                        return@withContext CheckResult.Success(it)
-                    }
-                }
-            } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { cosFailure = "COS 响应异常或网络不可用" }
-        }
         val github = try {
             if (includePrerelease) requestReleaseList(repo) else requestLatestRelease(repo)
         } catch (e: CancellationException) { throw e }
         catch (e: Exception) { CheckResult.Failure("GitHub 网络不可用，请稍后重试") }
-        if (github is CheckResult.Failure && cosFailure.isNotBlank())
-            CheckResult.Failure("COS：$cosFailure；GitHub：${github.reason}") else github
+        github
     }
 
     /**

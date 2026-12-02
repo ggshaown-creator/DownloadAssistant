@@ -20,10 +20,10 @@ import android.net.Uri
 object AppLinks {
 
     /** 官方源码仓库 */
-    const val GITHUB_REPO = "https://github.com/STARSHINE56/StarAssistant"
+    const val GITHUB_REPO = "https://github.com/ggshaown-creator/DownloadAssistant"
 
     /** 仓库地址的展示形式（去掉协议前缀，窄屏放得下） */
-    const val GITHUB_REPO_DISPLAY = "github.com/STARSHINE56/StarAssistant"
+    const val GITHUB_REPO_DISPLAY = "github.com/ggshaown-creator/DownloadAssistant"
 
     /** QQ 交流群号：星辰助手暂不设群，留空以隐藏入口 */
     const val QQ_GROUP = ""
@@ -36,7 +36,7 @@ object AppLinks {
      * ★ `scopes=public_repo` 必须与 Token 弹窗里「勾选 public_repo」那句话保持一致，
      *   两边不一致会让人按文字去补勾权限。
      */
-    const val GITHUB_TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=StarAssistant"
+    const val GITHUB_TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=DownloadAssistant"
 
     /** 打开源码仓库（交给系统浏览器；没有可用浏览器时返回 false） */
     fun openRepo(context: Context): Boolean = runCatching {

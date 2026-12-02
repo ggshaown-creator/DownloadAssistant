@@ -175,7 +175,7 @@ fun OnboardingScreen(
 
     // ★ 整页铺一层 Surface：引导页是 MainScreen 里提前 return 的全屏覆盖页，**不在 Scaffold 里**，
     //   没有 Surface/Scaffold 就没人提供 LocalContentColor（其默认值是黑色）——
-    //   于是没写 color 的文本（第 1 页「星辰助手」、第 2 页「使用前请阅读」）在深色模式下会变成黑字。
+    //   于是没写 color 的文本（第 1 页「下载助手」、第 2 页「使用前请阅读」）在深色模式下会变成黑字。
     //   底色用 scheme.surface，与 BlobBackground 自己铺的 base 完全一致，观感不变。
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -324,8 +324,8 @@ private fun WelcomePage(context: Context) {
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(R.drawable.icon),
-                contentDescription = "星辰助手图标",
+                painter = painterResource(R.drawable.download_assistant_icon),
+                contentDescription = "下载助手图标",
                 modifier = Modifier
                     .size(112.dp)
                     .clip(RoundedCornerShape(30.dp)),
@@ -335,7 +335,7 @@ private fun WelcomePage(context: Context) {
 
         Spacer(modifier = Modifier.height(26.dp))
         Text(
-            text = "星辰助手",
+            text = "下载助手",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.SemiBold,
             // 显式给色：全屏覆盖页里不依赖 LocalContentColor（默认黑色，深色模式下会变黑字）
@@ -343,13 +343,13 @@ private fun WelcomePage(context: Context) {
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "星辰 · v$versionName",
+            text = "下载助手 · v$versionName",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "网盘与视频链接解析 · 在线预览 · 高速下载",
+            text = "公开分享免登录优先 · 在线预览 · 高速下载",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
@@ -456,7 +456,7 @@ private fun GitHubCard(context: Context) {
  */
 @Composable
 private fun QQGroupPill(context: Context) {
-    // 星辰助手不设 QQ 群：没有配置群号时整个入口不渲染（AppLinks.QQ_GROUP 为空）
+    // 下载助手不设 QQ 群：没有配置群号时整个入口不渲染（AppLinks.QQ_GROUP 为空）
     if (AppLinks.QQ_GROUP.isBlank()) return
     Card(
         onClick = {
@@ -523,7 +523,7 @@ private fun TermsPage() {
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "星辰助手是开源工具，以下是使用条款与免责说明",
+            text = "下载助手是开源工具，以下是使用条款与免责说明",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -365,7 +365,7 @@ fun SettingsScreen(
         SettingsItem(
             icon = Icons.Outlined.Link,
             title = "网盘链接一键唤起",
-            description = "点分享链接（或分享给星辰助手）直接进来解析；可按平台逐个开关",
+            description = "点分享链接（或分享给下载助手）直接进来解析；可按平台逐个开关",
             onClick = onLinkOpenClick
         )
 

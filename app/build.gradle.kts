@@ -12,7 +12,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.xingchen.assistant"
+        applicationId = "com.ggshaown.downloadassistant"
         minSdk = 23
         targetSdk = 34
 

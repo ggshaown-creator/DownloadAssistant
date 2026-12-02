@@ -119,10 +119,10 @@ internal fun PermissionPage(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = if (storageRequired) {
-                "星辰助手只用下面这几项系统授权。存储权限是 Android 9 及以下保存文件的必要权限，必须授权；" +
+                "下载助手只用下面这几项系统授权。存储权限是 Android 9 及以下保存文件的必要权限，必须授权；" +
                     "其余两项可以跳过，之后也能在「设置」里随时更改"
             } else {
-                "星辰助手只用下面这几项系统授权，都可以跳过，之后也能在「设置」里随时更改"
+                "下载助手只用下面这几项系统授权，都可以跳过，之后也能在「设置」里随时更改"
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant

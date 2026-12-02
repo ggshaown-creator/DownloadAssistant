@@ -562,7 +562,7 @@ class ResolveViewModel(
                 // 游客模式：夸克/UC 的小文件直链不要求登录（走游客取链），其余平台必须登录
                 val credential = currentCredential().orEmpty()
                 if (credential.isBlank() && !supportsGuestDownload()) {
-                    downloadError = "下载需要先登录${platformName()}（未登录仅能浏览文件列表）"
+                    downloadError = "该平台当前不提供游客下载；请登录${platformName()}后重试"
                     return@launch
                 }
                 // 夸克/UC 共用 __puus：取链与下载必须用同一份已刷新 Cookie（直链签名绑定取链时刻的 __puus）
@@ -1300,7 +1300,7 @@ class ResolveViewModel(
                     val msg = e.message ?: "解析失败"
                     // 游客模式失败时补一句可执行的引导，而不是只抛服务端原文
                     uiState = ResolveUiState.Error(
-                        if (isGuest) "$msg（当前未登录，可到「网盘」页登录${platformName()}后重试）" else msg
+                        if (isGuest) "$msg（已尝试游客解析；如平台要求认证，可到「网盘」页登录${platformName()}后重试）" else msg
                     )
                 }
         }
@@ -1998,7 +1998,7 @@ class ResolveViewModel(
                     // 游客模式：夸克/UC 的分享直链本身不要求登录（夸克约 50MB 以内，超出报 23018；
                     // UC 实测 4GB 文件都放行），走各自的游客取链；其余平台必须登录
                     if (!supportsGuestDownload()) {
-                        downloadError = "下载需要先登录${platformName()}（未登录仅能浏览文件列表）"
+                        downloadError = "该平台当前不提供游客下载；请登录${platformName()}后重试"
                         return@launch
                     }
                     currentRepo().getGuestShareDownloadLink(s, file)
@@ -2076,7 +2076,7 @@ class ResolveViewModel(
                 if (credential.isBlank()) {
                     // 游客态：与 fetchDownloadLink 一致，仅夸克/UC/光鸭/蓝奏支持匿名取链，其余平台必须登录
                     if (!supportsGuestDownload()) {
-                        downloadError = "下载需要先登录${platformName()}（未登录仅能浏览文件列表）"
+                        downloadError = "该平台当前不提供游客下载；请登录${platformName()}后重试"
                         return@launch
                     }
                     link = currentRepo().getGuestShareDownloadLink(s, file).getOrElse {
@@ -2349,7 +2349,7 @@ class ResolveViewModel(
             // 游客模式：夸克/UC 的小文件直链不要求登录（link 里已带游客 __pugs）
             val credential = currentCredential().orEmpty()
             if (credential.isBlank() && !supportsGuestDownload()) {
-                downloadError = "下载需要先登录${platformName()}（未登录仅能浏览文件列表）"
+                downloadError = "该平台当前不提供游客下载；请登录${platformName()}后重试"
                 return@launch
             }
             // 单文件多源分片（实验性 C2）：把取链时预取的备选源一起交给下载器；用完即弃

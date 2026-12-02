@@ -152,7 +152,7 @@ object AnnouncementApi {
                     isPinned = item.optBoolean("pinned"),
                     popup = item.optBoolean("popup", false),
                     expiresAt = item.stringOrNull("expiresAt"),
-                    publisher = Publisher("星辰助手", null)
+                    publisher = Publisher("下载助手", null)
                 )
             }.filter { item ->
                 item.id.isNotBlank() && item.effectiveMillis <= now &&

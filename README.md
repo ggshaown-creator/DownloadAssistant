@@ -1,26 +1,28 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable/icon.png" width="120" alt="星辰助手" />
+<img src="app/src/main/res/drawable-nodpi/download_assistant_icon.webp" width="120" alt="下载助手" />
 
-# 星辰助手 · StarAssistant
+# 下载助手 · DownloadAssistant
 
 **粘贴分享链接，直接高速下载 —— 基于 YunX 的 Android 网盘 / 视频解析下载应用**
 
 识别夸克 / UC / 迅雷 / 百度 / 139 / 123 / 115 / 光鸭 / 蓝奏云 / 蓝奏云优享版的分享链接并自动匹配提取码；也能解析抖音 / 小红书 / 快手 / 微博 / AcFun / 哔哩哔哩 / Pixiv 的视频与图集。Range 分片并发 + 断点续传，图片 / 视频 / 音频可在线预览。
 
-[![Release](https://img.shields.io/github/v/release/STARSHINE56/StarAssistant?style=flat-square&label=release&color=4C8BF5)](https://github.com/STARSHINE56/StarAssistant/releases/latest)
+[![Release](https://img.shields.io/github/v/release/STARSHINE56/StarAssistant?style=flat-square&label=release&color=4C8BF5)](https://github.com/ggshaown-creator/DownloadAssistant/releases/latest)
 [![Stars](https://img.shields.io/github/stars/STARSHINE56/StarAssistant?style=flat-square&logo=github&color=4C8BF5)](https://github.com/STARSHINE56/StarAssistant/stargazers)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](./LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](#构建)
 [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 
-[下载 APK](https://github.com/STARSHINE56/StarAssistant/releases/latest) · [功能](#功能) · [使用](#使用) · [构建](#构建) · [桌面版](#桌面版) · [常见问题](#常见问题)
+[下载 APK](https://github.com/ggshaown-creator/DownloadAssistant/releases/latest) · [功能](#功能) · [使用](#使用) · [构建](#构建) · [桌面版](#桌面版) · [常见问题](#常见问题)
 
 </div>
 
 ***
 
+> **下载助手是 [星辰助手 / StarAssistant](https://github.com/STARSHINE56/StarAssistant) 的衍生版本**，采用独立 Android applicationId `com.ggshaown.downloadassistant` 与原创图标。保留上游版权声明、源码和 AGPL-3.0 许可。第一版优先保留原有公开分享游客下载能力；平台要求登录时仍需正常认证。尚待编译与真机测试。
+>
 > **星辰助手是 [CYQawa/YunX](https://github.com/CYQawa/YunX) 的衍生版本**，按其 AGPL-3.0 授权修改并继续开发：更换品牌与包名 `com.xingchen.assistant`、精简界面、补下载可靠性、单独发布 Windows 桌面版。上游功能与原作者的功劳归上游。
 >
 > 本项目依据 **AGPL-3.0** 开源，始终免费；如果你花钱买到了它，说明你被骗了。
@@ -47,7 +49,7 @@
 
 ## 使用
 
-1. 在「账号」页登录要用的网盘（需要登录的视频平台也在这里登录）
+1. 优先直接在「解析」页粘贴公开分享链接；仅在平台需要认证时到「账号」页登录。
 2. 在「解析」页粘贴链接或口令，自动识别平台与提取码
 3. 网盘链接浏览分享内容、点文件取下载直链；视频链接在结果页直接预览或下载
 4. 在「下载」页查看进度，支持暂停 / 继续 / 删除 / 打开
@@ -57,7 +59,7 @@
 环境要求：JDK 17、Android SDK 36（minSdk 23 / targetSdk 34）。
 
 ```bash
-git clone https://github.com/STARSHINE56/StarAssistant.git
+git clone https://github.com/ggshaown-creator/DownloadAssistant.git
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
@@ -95,7 +97,7 @@ Windows 桌面版单独发布在 `desktop-v*` 的 Release 里：`XingChen-Assist
 <details>
 <summary><b>历次版本改了什么？</b></summary>
 
-见 [Releases](https://github.com/STARSHINE56/StarAssistant/releases) 里每个版本的说明；与上游的同步差异另见 [NOTICE](NOTICE)。
+见 [Releases](https://github.com/ggshaown-creator/DownloadAssistant/releases) 里每个版本的说明；与上游的同步差异另见 [NOTICE](NOTICE)。
 
 </details>
 

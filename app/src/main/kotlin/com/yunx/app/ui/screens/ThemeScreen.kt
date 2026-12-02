@@ -485,15 +485,15 @@ fun ThemeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(24.dp)
                             ) {
                                 AppIconOption(
-                                    iconRes = R.drawable.icon,
-                                    name = "经典图标",
+                                    iconRes = R.drawable.download_assistant_icon,
+                                    name = "蓝紫云端",
                                     isSelected = appIconVariant == 0,
                                     onClick = {
                                         switchAppIcon(0)
                                     }
                                 )
                                 AppIconOption(
-                                    iconRes = R.drawable.icon2,
+                                    iconRes = R.drawable.download_assistant_alt,
                                     name = "新图标",
                                     isSelected = appIconVariant == 1,
                                     onClick = {

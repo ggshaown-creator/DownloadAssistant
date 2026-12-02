@@ -86,7 +86,7 @@ class DownloadService : Service() {
         }
         val hasSpeed = showSpeed && speed.isNotBlank()
         builder
-            .setSmallIcon(R.drawable.icon)
+            .setSmallIcon(R.drawable.ic_tile_download)
             .setContentTitle(title)
             // 完整通知显示下载速度；合并/抽音轨阶段单独提示（都要跑几秒到几十秒）；简化模式仅提示下载中
             .setContentText(
@@ -302,7 +302,7 @@ class DownloadService : Service() {
                 Notification.Builder(context)
             }
             builder
-                .setSmallIcon(R.drawable.icon)
+                .setSmallIcon(R.drawable.ic_tile_download)
                 .setContentTitle(title)
                 .setContentText(text)
                 // 实时更新必须是标准样式之一：结果通知用 BigTextStyle
@@ -377,7 +377,7 @@ class DownloadService : Service() {
             }
 
             val notification = builder
-                .setSmallIcon(R.drawable.icon)
+                .setSmallIcon(R.drawable.ic_tile_download)
                 .setContentTitle("下载完成")
                 .setContentText(fileName)
                 .setContentIntent(contentIntent)
