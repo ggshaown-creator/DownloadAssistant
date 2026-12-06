@@ -2538,7 +2538,7 @@ class ResolveViewModel(
                     downloadManager = downloadManager,
                     bookmarkDao = db.bookmarkDao(),
                     githubApi = githubApi,
-                    mirrorPrefixProvider = { settings.githubMirrorPrefix ?: UpdateChecker.MIRROR_PREFIX },
+                    mirrorPrefixProvider = { settings.githubMirrorPrefix?.takeIf { it.isNotBlank() } ?: UpdateChecker.MIRROR_PREFIX },
                     noSaveDownloadProvider = { settings.quarkNoSaveDownload },
                     multiAccountDownloadProvider = { settings.multiAccountDownload },
                     multiSourceDownloadProvider = { settings.multiSourceActive() },

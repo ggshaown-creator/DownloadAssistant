@@ -320,9 +320,7 @@ fun DownloadScreen(
     // 删除全部任务二次确认（可选同时删除本地文件）
     if (showDeleteAllConfirm) {
         var deleteAllLocal by remember { mutableStateOf(false) }
-        val hasCompletedFile = tasks.any {
-            it.status == DownloadTaskEntity.STATUS_COMPLETED && it.savePath.isNotBlank()
-        }
+        val hasCompletedFile = tasks.any { it.savePath.isNotBlank() }
         AlertDialog(
             onDismissRequest = { showDeleteAllConfirm = false },
             title = { Text("删除全部任务") },
@@ -578,7 +576,7 @@ private fun DeleteConfirmDialog(
     onConfirm: (deleteLocal: Boolean) -> Unit
 ) {
     var deleteLocal by remember { mutableStateOf(false) }
-    val hasLocalFile = task.status == DownloadTaskEntity.STATUS_COMPLETED && task.savePath.isNotBlank()
+    val hasLocalFile = task.savePath.isNotBlank()
 
     AlertDialog(
         onDismissRequest = onDismiss,

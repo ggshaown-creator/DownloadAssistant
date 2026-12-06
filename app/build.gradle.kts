@@ -17,12 +17,12 @@ android {
         targetSdk = 34
 
         versionCode = providers.gradleProperty("VERSION_CODE")
-            .orElse("1000000")
+            .orElse("1000001")
             .get()
             .toInt()
 
         versionName = providers.gradleProperty("VERSION_NAME")
-            .orElse("1.0.0")
+            .orElse("1.0.1")
             .get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

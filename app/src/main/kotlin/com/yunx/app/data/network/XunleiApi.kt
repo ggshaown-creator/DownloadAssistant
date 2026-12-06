@@ -1216,7 +1216,12 @@ class XunleiApi(
             .build()
         client.newCall(request).execute().use { resp ->
             val body = resp.body?.string().orEmpty()
-            if (!resp.isSuccessful) throw IllegalStateException("口令解析失败（HTTP ${resp.code}）")
+            if (!resp.isSuccessful) {
+                throw IllegalStateException(
+                    if (resp.code in 500..599) "口令服务暂时不可用，请稍后重试"
+                    else "口令解析失败（HTTP ${resp.code}）"
+                )
+            }
             val json = runCatching { JSONObject(body) }.getOrNull()
                 ?: throw IllegalStateException("口令解析失败：响应格式异常")
             val type = json.optJSONObject("ext")?.optString("kouling_type").orEmpty()

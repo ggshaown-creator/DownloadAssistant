@@ -130,6 +130,7 @@ object StarSeaApi {
 
     /** 把「HTTP 码 + 服务端 msg」翻译成给用户看的中文原因：服务端有话说就用它的 */
     private fun describeFailure(code: Int, serverMsg: String): String {
+        if (code in 500..599) return "口令服务暂时不可用，请稍后重试"
         if (serverMsg.isNotBlank()) return serverMsg
         return when (code) {
             400 -> "口令为空或格式不对"

@@ -59,6 +59,13 @@ interface DownloadTaskDao {
     @Query("UPDATE download_task SET status = :status WHERE id = :id")
     suspend fun updateStatus(id: Long, status: Int)
 
+    // 暂停与完成可能并发，不能覆盖已完成或已失败的终态。
+    @Query("UPDATE download_task SET status = 2 WHERE id = :id AND status NOT IN (3, 4)")
+    suspend fun pauseIfActive(id: Long)
+
+    @Query("UPDATE download_task SET status = 2, downloadedSize = :downloadedSize, totalSize = :totalSize WHERE id = :id AND status NOT IN (3, 4)")
+    suspend fun pauseWithProgressIfActive(id: Long, downloadedSize: Long, totalSize: Long)
+
     @Query("UPDATE download_task SET errorMsg = :errorMsg WHERE id = :id")
     suspend fun updateError(id: Long, errorMsg: String)
 

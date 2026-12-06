@@ -28,18 +28,18 @@ class BaiduAccountRepository(
         dao.getAccounts().map { it.cookie }.filter { it.isNotBlank() }
 
     /**
-     * 校验 Cookie 有效性（需含 BDUSS）；有效则拉取昵称并落库，返回 true；无效返回 false。
+     * 校验 Cookie 与服务端登录态，校验通过才落库。
      * @param newAccount true = 网盘页「添加账号」进来的，落成新的一行；false = 覆盖当前主账号那一行
      */
     suspend fun saveBaiduAccount(cookie: String, newAccount: Boolean = false): Boolean {
         if (!BaiduConstants.isValidCookie(cookie)) return false
-        val nickname = api.fetchNickname(cookie) ?: "百度用户"
+        val nickname = api.fetchNickname(cookie) ?: return false
         val slot = resolveAccountSlot(DownloadPlatform.BAIDU, dao.getAccount(), newAccount)
         dao.upsert(
             BaiduAccountEntity(
                 id = slot.id,
                 cookie = cookie,
-                nickname = nickname,
+                nickname = nickname.ifBlank { "百度用户" },
                 isPrimary = slot.isPrimary,
                 remark = slot.remark
             )

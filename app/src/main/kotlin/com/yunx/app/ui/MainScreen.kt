@@ -771,7 +771,7 @@ fun MainScreen(
             lanzouRepository, lanzouResolveRepository,
             downloadManager,
             db.bookmarkDao(), githubApi,
-            mirrorPrefixProvider = { settings.githubMirrorPrefix ?: UpdateChecker.MIRROR_PREFIX },
+            mirrorPrefixProvider = { settings.githubMirrorPrefix?.takeIf { it.isNotBlank() } ?: UpdateChecker.MIRROR_PREFIX },
             noSaveDownloadProvider = { settings.quarkNoSaveDownload },
             // 多账号下载 / 单文件多源分片（两个实验性开关）：实时读设置，改完立即生效
             multiAccountDownloadProvider = { settings.multiAccountDownload },

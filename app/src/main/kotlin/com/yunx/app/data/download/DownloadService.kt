@@ -195,7 +195,11 @@ class DownloadService : Service() {
         private fun openDownloadTabIntent(context: Context): PendingIntent {
             val intent = Intent(context, MainActivity::class.java)
                 .putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_DOWNLOAD)
-                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                )
             return PendingIntent.getActivity(
                 context,
                 0,
@@ -218,7 +222,7 @@ class DownloadService : Service() {
         /**
          * 圆形应用图标，用作通知大图标。
          *
-         * [R.drawable.icon] 是 748×748 的整块方形位图（四角不透明、没有圆角），直接当大图标用会被渲染成方块；
+         * 使用下载助手原创图标 [R.drawable.download_assistant_icon]，直接当大图标用可能会被渲染成方块；
          * 这里「居中裁成正方形 → 套圆形蒙版」得到圆形图标。Android 16 流体云（实时更新）的
          * 胶囊图标与展开态左侧大图标取的是同一张图（ProgressStyle 的「追踪图标」= setLargeIcon），
          * 所以一处设置同时解决「胶囊是方的」与「展开后左侧没有大图标」两个问题。
@@ -230,7 +234,7 @@ class DownloadService : Service() {
             cachedLargeIcon?.let { return it }
             return runCatching {
                 val opts = BitmapFactory.Options().apply { inScaled = false }
-                val src = BitmapFactory.decodeResource(context.resources, R.drawable.icon, opts)
+                val src = BitmapFactory.decodeResource(context.resources, R.drawable.download_assistant_icon, opts)
                     ?: return@runCatching null
                 val size = (LARGE_ICON_DP * context.resources.displayMetrics.density).toInt().coerceAtLeast(1)
                 val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)

@@ -73,10 +73,10 @@ class BaiduApi(
 
     // ---------- 账号 ----------
 
-    /** 获取昵称（gettemplatevariable 的 username 字段）；失败返回 null */
+    /** 获取昵称：请求失败返回 null；成功但缺少昵称返回空串。 */
     suspend fun fetchNickname(cookie: String): String? = withContext(Dispatchers.IO) {
         val result = templateVariable(cookie, """["username"]""") ?: return@withContext null
-        result.optString("username").takeIf { it.isNotBlank() }
+        result.optString("username").trim().takeUnless { it == "null" }.orEmpty()
     }
 
     /** 获取 bdstoken（gettemplatevariable，带缓存） */
