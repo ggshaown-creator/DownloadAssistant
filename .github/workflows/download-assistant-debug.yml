@@ -47,16 +47,16 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/DownloadAssistant-v1.0.0-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging dist/DownloadAssistant-v1.0.0-debug.apk > dist/apk-info.txt
+          cp app/build/outputs/apk/debug/app-debug.apk dist/DownloadAssistant-v1.0.1-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging dist/DownloadAssistant-v1.0.1-debug.apk > dist/apk-info.txt
           grep -q "package: name='com.ggshaown.downloadassistant'" dist/apk-info.txt
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/DownloadAssistant-v1.0.0-debug.apk > dist/signature-info.txt
-          (cd dist && sha256sum DownloadAssistant-v1.0.0-debug.apk > SHA256SUMS.txt)
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/DownloadAssistant-v1.0.1-debug.apk > dist/signature-info.txt
+          (cd dist && sha256sum DownloadAssistant-v1.0.1-debug.apk > SHA256SUMS.txt)
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DownloadAssistant-v1.0.0-debug
+          name: DownloadAssistant-v1.0.1-debug
           path: dist/
           if-no-files-found: error
           retention-days: 14

@@ -37,7 +37,12 @@ object BaiduConstants {
     /** 临时转存目录名（对齐抓包） */
     const val TEMP_DIR_NAME = "YunX临时转存"
 
-    /** 关键 Cookie 字段，缺失 BDUSS 则视为未登录 */
-    fun isValidCookie(cookie: String?): Boolean =
-        cookie != null && cookie.contains("BDUSS=")
+    /** 百度个人盘登录需要 BDUSS 与 Pan 域 STOKEN，避免保存扫码中间态。 */
+    fun isValidCookie(cookie: String?): Boolean {
+        val fields = cookie.orEmpty().split(';').mapNotNull { item ->
+            val parts = item.trim().split('=', limit = 2)
+            if (parts.size == 2 && parts[1].isNotBlank()) parts[0].trim() else null
+        }.toSet()
+        return "BDUSS" in fields && "STOKEN" in fields
+    }
 }

@@ -26,3 +26,5 @@ https://github.com/GopeedLab/gopeed
 维护仓库：https://github.com/ggshaown-creator/DownloadAssistant
 直接上游：https://github.com/STARSHINE56/StarAssistant
 变更：Android 应用名称、独立 applicationId、原创下载图标、更新与公告来源、游客解析提示。原有版权声明与 AGPL-3.0 许可保留。
+
+2026-12-06：选择性适配 YunX 2026-12-05 的修复：#320（完成/暂停竞争）、#321（通知跳转）、#318（口令服务异常）、#317（百度登录校验）及 #322（镜像配置留空回退）。保留原始 AGPL-3.0 版权和下载助手品牌；未移植百度 P2P 重构。

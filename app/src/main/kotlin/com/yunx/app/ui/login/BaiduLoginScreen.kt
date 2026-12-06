@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
  * 百度网盘登录页：
  * - WebView 加载百度网盘官网，由用户手动登录；
  * - 右上角「保存」提取 Cookie（关键字段 BDUSS/STOKEN）并校验落库；
- * - 支持手动粘贴 Cookie（需含 BDUSS=）。
+ * - 支持手动粘贴 Cookie（需含 BDUSS= 和 STOKEN=）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -271,7 +271,7 @@ fun BaiduLoginScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "3. 或点击「粘贴」图标，手动输入 Cookie（需含 BDUSS=）",
+                        text = "3. 或点击「粘贴」图标，手动输入 Cookie（需含 BDUSS= 和 STOKEN=）",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
@@ -295,7 +295,7 @@ fun BaiduLoginScreen(
             text = {
                 Column {
                     Text(
-                        text = "从网页登录态复制完整的 Cookie（需包含 BDUSS=）",
+                        text = "从网页登录态复制完整的 Cookie（需包含 BDUSS= 和 STOKEN=）",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -322,7 +322,7 @@ fun BaiduLoginScreen(
                                 showCookieDialog = false
                                 onSaved()
                             } else {
-                                SnackbarController.show("Cookie 无效，请检查是否包含 BDUSS=")
+                                SnackbarController.show("登录校验失败，请检查百度网盘域的 BDUSS、STOKEN 或网络连接")
                             }
                         }
                     },
