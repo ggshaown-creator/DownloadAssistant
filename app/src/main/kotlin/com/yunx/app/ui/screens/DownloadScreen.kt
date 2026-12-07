@@ -321,7 +321,7 @@ fun DownloadScreen(
     if (showDeleteAllConfirm) {
         var deleteAllLocal by remember { mutableStateOf(false) }
         val hasCompletedFile = tasks.any {
-            it.status == DownloadTaskEntity.STATUS_COMPLETED && it.savePath.isNotBlank()
+            it.savePath.isNotBlank()
         }
         AlertDialog(
             onDismissRequest = { showDeleteAllConfirm = false },
@@ -578,7 +578,7 @@ private fun DeleteConfirmDialog(
     onConfirm: (deleteLocal: Boolean) -> Unit
 ) {
     var deleteLocal by remember { mutableStateOf(false) }
-    val hasLocalFile = task.status == DownloadTaskEntity.STATUS_COMPLETED && task.savePath.isNotBlank()
+    val hasLocalFile = task.savePath.isNotBlank()
 
     AlertDialog(
         onDismissRequest = onDismiss,
