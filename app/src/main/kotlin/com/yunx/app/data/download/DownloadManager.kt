@@ -1069,8 +1069,12 @@ class DownloadManager(
     /** 引擎任务暂停：异步转发给引擎，状态由同步循环回写 */
     private fun pauseEngineTask(id: Long, engineId: String) {
         scope.launch {
+            val task = dao.get(id) ?: return@launch
+            if (task.status == DownloadTaskEntity.STATUS_COMPLETED || task.status == DownloadTaskEntity.STATUS_FAILED) return@launch
             try {
                 withContext(Dispatchers.IO) { GopeedEngine.pauseTask(engineId) }
+                val latest = dao.get(id) ?: return@launch
+                if (latest.status == DownloadTaskEntity.STATUS_COMPLETED || latest.status == DownloadTaskEntity.STATUS_FAILED) return@launch
                 dao.updateStatus(id, DownloadTaskEntity.STATUS_PAUSED)
                 _stats.update { it - id }
                 sharedSlots.release(id)
@@ -1319,8 +1323,9 @@ class DownloadManager(
                         (it.name.startsWith("seg_") && it.name.endsWith(".part"))
                 }
                 ?.sumOf { it.length() } ?: 0L
-            val t = dao.get(id)
-            if (t != null && real > t.downloadedSize) {
+            val t = dao.get(id) ?: return@launch
+            if (t.status == DownloadTaskEntity.STATUS_COMPLETED || t.status == DownloadTaskEntity.STATUS_FAILED) return@launch
+            if (real > t.downloadedSize) {
                 dao.updateProgress(id, DownloadTaskEntity.STATUS_PAUSED, real, t.totalSize)
             } else {
                 dao.updateStatus(id, DownloadTaskEntity.STATUS_PAUSED)
@@ -2678,9 +2683,10 @@ class DownloadManager(
         // 全量 SHA-256（设置项，默认关）：合并这一遍本来就在读所有字节，顺带算掉即可，不额外读盘。
         // ★ 只在「下载调试」开着时才算：摘要只写进调试日志，调试关着算它没有任何去处（设置页也把该开关藏了）
         val fullShaEnabled = settings.downloadDebug && settings.fullFileSha256
-        val savedPath = withContext(Dispatchers.IO) {
+        withContext(Dispatchers.IO) {
             val dest = DownloadSaver.openDestination(context, fileName, saveDirProvider())
                 ?: throw IllegalStateException("无法创建下载目标（下载目录不可用）")
+            var committed = false
             try {
                 val out = dest.open() ?: throw IllegalStateException("无法打开下载目标输出流")
                 val fullDigest = if (fullShaEnabled) MessageDigest.getInstance("SHA-256") else null
@@ -2715,39 +2721,39 @@ class DownloadManager(
                     throw IllegalStateException("文件大小校验失败：期望 $total 字节，实际 $written 字节（已拒绝保存损坏文件）")
                 }
                 dest.commit()
-                dest.path
+                committed = true
+                withContext(kotlinx.coroutines.NonCancellable) {
+                    completeWithAvg(id, dest.path, total)
+                    Log.d(TAG, "finishDownload: id=$id 下载完成 dest.path=$dest.path size=$total")
+                    DiagnosticLog.log(
+                        DiagnosticLog.DOWNLOAD, "task_complete", taskId = id, status = "completed", size = total,
+                        summary = "合并完成 path=$dest.path 分片数=${chunkFiles.size}"
+                    )
+                    // 终态通知：完成后流体云先显示「下载完成」胶囊，随后转为可划掉的普通通知
+                    DownloadService.notifyResult(
+                        context, id, fileName, success = true, promote = showSpeedProvider()
+                    )
+                    taskCallbacks.remove(id)?.let { cb ->
+                        runCatching { cb() }
+                    }
+                    // 线程数学习：拿本次运行的峰值吞吐喂给学习器（只有成功完成的任务才计入，
+                    // 半途失败的速度是被限速/断流打过的，拿来当「这个线程数能跑多快」会低估）
+                    reportThreadLearn(id)
+                    _stats.update { it - id }
+                    chunkDir.deleteRecursively()
+                    DownloadDebugLog.record(
+                        id, "清理临时文件",
+                        "分片已随合并边写边删；删除分片目录 ${chunkDir.name}（${chunkFiles.size} 片）"
+                    )
+                }
             } catch (e: Exception) {
-                // 失败（含 ENOSPC）/取消：删掉半成品，否则残留数据会一直占空间，重试时空间只减不增
-                dest.abort()
-                DownloadDebugLog.record(
-                    id, "合并失败",
-                    "${e.message ?: e.javaClass.simpleName}（已删除半成品，分片保留可重试）"
-                )
+                if (!committed) {
+                    dest.abort()
+                    DownloadDebugLog.record(id, "合并失败", "${e.message ?: e.javaClass.simpleName}（已删除半成品，分片保留可重试）")
+                }
                 throw e
             }
         }
-        completeWithAvg(id, savedPath, total)
-        Log.d(TAG, "finishDownload: id=$id 下载完成 savedPath=$savedPath size=$total")
-        DiagnosticLog.log(
-            DiagnosticLog.DOWNLOAD, "task_complete", taskId = id, status = "completed", size = total,
-            summary = "合并完成 path=$savedPath 分片数=${chunkFiles.size}"
-        )
-        // 终态通知：完成后流体云先显示「下载完成」胶囊，随后转为可划掉的普通通知
-        DownloadService.notifyResult(
-            context, id, fileName, success = true, promote = showSpeedProvider()
-        )
-        taskCallbacks.remove(id)?.let { cb ->
-            runCatching { cb() }
-        }
-        // 线程数学习：拿本次运行的峰值吞吐喂给学习器（只有成功完成的任务才计入，
-        // 半途失败的速度是被限速/断流打过的，拿来当「这个线程数能跑多快」会低估）
-        reportThreadLearn(id)
-        _stats.update { it - id }
-        chunkDir.deleteRecursively()
-        DownloadDebugLog.record(
-            id, "清理临时文件",
-            "分片已随合并边写边删；删除分片目录 ${chunkDir.name}（${chunkFiles.size} 片）"
-        )
     }
 
     /**
